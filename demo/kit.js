@@ -23,6 +23,13 @@ window.DemoKit = (() => {
   }
   const csv = (name, rows) => save(name, '\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv');
 
+  /* 닫힘 애니메이션이 끝난 뒤 창을 닫습니다 */
+  async function shut(d) {
+    if (!d.open || d.classList.contains('closing')) return;
+    d.classList.add('closing'); await Promise.all(d.getAnimations().map(a => a.finished.catch(() => {})));
+    d.classList.remove('closing'); if (d.open) d.close();
+  }
+
   /* 선 차트. 마우스, 터치, 키보드로 같은 값을 읽습니다. series: [{ name, color, data }] */
   function charts() {
     const plots = {}, compact = v => v >= 1e4 ? `${num(+(v / 1e4).toFixed(1))}만` : num(v); let read = null, again;
@@ -84,9 +91,10 @@ window.DemoKit = (() => {
         const s = sheetEl = document.createElement('dialog'); s.className = 'dm-sheet'; s.setAttribute('aria-label', title);
         s.innerHTML = `<form novalidate><h4>${title}</h4>${body}<p class="dm-err" role="alert"></p><div class="dm-acts"><button type="button" class="dm-btn" data-x>${cancel}</button>${submit ? `<button class="dm-btn on">${submit}</button>` : ''}</div></form>`;
         root.after(s); s.showModal(); s.scrollTop = 0;
-        s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-x]')) s.close(); });
+        s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-x]')) shut(s); });
+        s.addEventListener('cancel', e => { e.preventDefault(); shut(s); });
         s.addEventListener('close', () => s.remove());
-        s.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const err = onSubmit?.(new FormData(e.target)); if (typeof err === 'string') s.querySelector('.dm-err').textContent = err; else s.close(); });
+        s.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const err = onSubmit?.(new FormData(e.target)); if (typeof err === 'string') s.querySelector('.dm-err').textContent = err; else shut(s); });
         return s;
       },
       destroy() { ac.abort(); timers.forEach(clearInterval); clearTimeout(toastT); sheetEl?.remove(); },
@@ -95,5 +103,5 @@ window.DemoKit = (() => {
     queueMicrotask(() => self.go(start));
     return self;
   }
-  return { esc, day, time, stamp, num, options, status, sizes, page, pager, csv, save, charts, app };
+  return { esc, day, time, stamp, num, options, status, sizes, page, pager, csv, save, shut, charts, app };
 })();
