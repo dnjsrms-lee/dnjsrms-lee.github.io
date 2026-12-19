@@ -283,14 +283,14 @@ footer a{padding:12px 0;transition:color .3s}footer a:hover{color:var(--text)}
   <section class="hero">
     <div class="wrap hero-txt" id="heroTxt">
       <h1><span class="ln">백엔드 엔지니어</span> <span class="ln">이원근입니다<span class="dot">.<svg class="rings" id="rings" viewBox="0 0 1200 1200" aria-hidden="true"></svg></span></span></h1>
-      <p>Java와 Spring으로 위치 서비스 플랫폼과 백오피스를 개발하고 운영합니다.</p>
+      <p>Java · Spring 기반으로 실시간 위치 플랫폼과 운영 시스템을 개발해 왔습니다.</p>
     </div>
   </section>
 
   <!-- ═════ ABOUT ═════ ✏️ 자기소개 문장 -->
   <section class="sec say" id="about">
     <div class="wrap">
-      <p id="say">LBS 플랫폼의 MSA 전환에 참여하고 RTK 관제 시스템을 단독으로 개발했습니다. 현재는 리뉴얼한 쿠폰 시스템을 운영합니다.</p>
+      <p id="say">실시간 위치 플랫폼과 쿠폰 백오피스를 개발했습니다. 3년 4개월간 성능 개선, 데이터 정합성, 무중단 이관을 다뤘습니다.</p>
     </div>
   </section>
 
@@ -298,14 +298,14 @@ footer a{padding:12px 0;transition:color .3s}footer a:hover{color:var(--text)}
   <section class="sec" style="padding-top:0" aria-label="핵심 역량">
     <div class="wrap">
       <div class="nums">
-        <article class="num" data-reveal><strong data-from="25">5<small>초</small></strong><div class="cut" aria-hidden="true"><i></i><i></i></div><h3>측위 이력 조회 응답 시간</h3><p>두 센터의 측위 이력을 병합하는 API 응답 시간을 25초에서 5초로 줄였습니다.</p></article>
-        <article class="num" data-reveal style="--d:.08s"><strong data-from="70">10<small>% 이하</small></strong><h3>통계 스케줄러 CPU 사용률</h3><p>불필요한 객체 생성을 제거해 70%에서 10% 이하로 낮췄습니다.</p></article>
-        <article class="num" data-reveal style="--d:.16s"><strong data-from="0">1,440<small>여 건</small></strong><h3>회귀 테스트</h3><p>쿠폰 백오피스 이관 전에 기존 동작을 검증하는 테스트를 작성했습니다.</p></article>
+        <article class="num" data-reveal><strong data-from="25">5<small>초</small></strong><div class="cut" aria-hidden="true"><i></i><i></i></div><h3>이력 병합 API 응답 단축</h3><p>두 센터의 측위 이력을 병합하는 API 응답 시간을 25초에서 5초로 약 80% 줄였습니다.</p></article>
+        <article class="num" data-reveal style="--d:.08s"><strong data-from="70">10<small>% 이하</small></strong><h3>통계 스케줄러 CPU 안정화</h3><p>반복 처리 구간의 불필요한 Optional 객체 생성을 제거해 GC 부하를 낮추고, CPU 사용률을 70%에서 10% 이하로 줄였습니다.</p></article>
+        <article class="num" data-reveal style="--d:.16s"><strong data-from="0">1,440<small>여 건</small></strong><h3>무중단 이관 회귀 테스트</h3><p>신·구 서버 A/B 비교 검증과 회귀 테스트로 Spring Boot 3.5 전환을 마쳤습니다.</p></article>
       </div>
       <div class="able" data-reveal>
-        <div><h3>위치 정확도 통계</h3><p>IQR로 이상치를 제거하고 P50, P90으로 위치 정확도를 집계했습니다.</p></div>
-        <div><h3>인증과 개인정보 보호</h3><p>JWT와 SSO를 연동하고 필드 암호화, 로그 마스킹, 감사 로그를 적용했습니다.</p></div>
-        <div><h3>배포 자동화</h3><p>Docker와 Jenkins로 배포를 자동화하고 Kubernetes 설정을 환경별로 분리했습니다.</p></div>
+        <div><h3>동시성·비동기 처리</h3><p>Artemis MQ 기반 In/Out Adapter, Redisson 분산 락, WebSocket·Change Stream으로 실시간 트랜잭션을 다뤘습니다.</p></div>
+        <div><h3>안전한 이관과 보안</h3><p>A/B 응답·DB 비교 검증, KMS 필드 암호화, 로그 마스킹, 감사 로그로 운영 리스크를 줄였습니다.</p></div>
+        <div><h3>관제부터 배포까지</h3><p>React·JSP 운영 화면을 직접 구현하고, Docker·Jenkins·GitHub Actions로 빌드와 배포를 자동화했습니다.</p></div>
       </div>
       <dl class="stack" id="stack" data-reveal></dl>
     </div>
@@ -669,7 +669,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ───────────── 스크롤 연동 ───────────── */
 const say = $('#say');
-say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+say.innerHTML = say.textContent.trim().split(/[ \n]+/).map(w => `<span>${w}</span>`).join(' ');
 const words = $$('span', say), shots = $$('.card-mock'), projects = $('#projects'), wide = matchMedia('(min-width:721px)');
 let ticking = false;
 function onScroll() {
