@@ -290,7 +290,7 @@ footer a{padding:12px 0;transition:color .3s}footer a:hover{color:var(--text)}
   <!-- ═════ ABOUT ═════ ✏️ 자기소개 문장 -->
   <section class="sec say" id="about">
     <div class="wrap">
-      <p id="say">실시간 위치 플랫폼과 쿠폰 백오피스를 개발했습니다. 3년 4개월간 성능 개선, 데이터 정합성, 무중단 이관을 다뤘습니다.</p>
+      <p id="say">실시간 위치 플랫폼과 쿠폰 백오피스를 개발했습니다. <span data-since="2023-09">3년 4개월</span>간 성능 개선, 데이터 정합성, 무중단 이관을 다뤘습니다.</p>
     </div>
   </section>
 
@@ -668,6 +668,10 @@ $('#navLinks').addEventListener('click', () => menu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ───────────── 스크롤 연동 ───────────── */
+// 총 경력: data-since(입사 연월)부터 이번 달까지, 시작 달을 포함해 한국 시간으로 계산
+const since = $('[data-since]'), [sy, sm] = since.dataset.since.split('-').map(Number), kst = new Date(Date.now() + 9 * 36e5);
+const months = (kst.getUTCFullYear() - sy) * 12 + kst.getUTCMonth() + 1 - sm + 1;
+since.textContent = [`${Math.floor(months / 12)}년`, months % 12 && `${months % 12}개월`].filter(Boolean).join('\u00a0');
 const say = $('#say');
 say.innerHTML = say.textContent.trim().split(/[ \n]+/).map(w => `<span>${w}</span>`).join(' ');
 const words = $$('span', say), shots = $$('.card-mock'), projects = $('#projects'), wide = matchMedia('(min-width:721px)');
