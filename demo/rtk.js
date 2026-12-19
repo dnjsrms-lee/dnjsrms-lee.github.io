@@ -60,7 +60,7 @@ Demos.rtk = root => {
         <div class="dm-grid dm-2"><div class="dm-box dm-map"><svg viewBox="0 0 730 ${s ? 470 : 410}" role="group" aria-label="기준국 위치"><path d="${edges}" stroke="var(--surface-2)" stroke-width="1.5"/>
           ${stations.map(x => { const [, l, c] = look(x), b = bad(x); return `<g class="mk${x === s ? ' sel' : ''}" data-mk="${x.id}" tabindex="0" role="button" aria-label="${x.name} ${l}"><circle class="hit" cx="${x.x}" cy="${x.y}" r="20" fill="${b ? c : '#fff'}" fill-opacity="${b ? .14 : 0}"/><circle class="dot" cx="${x.x}" cy="${x.y}" r="${b ? 8 : 5.5}" fill="${c}"/>${b ? `<text x="${x.x}" y="${x.y - 27}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">${x.name}</text>` : ''}</g>`; }).join('')}</svg>
           ${s ? `<div class="dm-pop"><b>${s.name}</b>${status(look(s)[0], look(s)[1])}<span class="dm-sub dm-hide">${s.dev}, ${s.who.name}</span><button class="dm-text" data-detail="${s.id}">기준국 상세</button></div>` : ''}</div>
-          <div class="dm-box"><h5>Trouble Ticket</h5>${o.length ? o.slice(0, 5).map(t => `<button class="dm-tt" data-act="${t.id}">${status(STEP[t.step][1], STEP[t.step][0])}<b>${t.st.name}</b><span>${esc(TYPES[t.type][0])}, ${time(t.at)}</span></button>`).join('') : '<p class="dm-none">처리할 티켓이 없습니다.</p>'}${o.length > 5 ? `<button class="dm-tt" data-go="tt"><span>전체 ${o.length}건 보기</span></button>` : ''}</div></div>
+          <div class="dm-box"><h5>티켓</h5>${o.length ? o.slice(0, 5).map(t => `<button class="dm-tt" data-act="${t.id}">${status(STEP[t.step][1], STEP[t.step][0])}<b>${t.st.name}</b><span>${esc(TYPES[t.type][0])}, ${time(t.at)}</span></button>`).join('') : '<p class="dm-none">처리할 티켓이 없습니다.</p>'}${o.length > 5 ? `<button class="dm-tt" data-go="tt"><span>전체 ${o.length}건 보기</span></button>` : ''}</div></div>
         <div class="dm-grid dm-11"><section class="dm-sec"><h5>금일 접속 통계 현황</h5><table class="dm-t"><thead><tr><th>서비스 코드</th><th class="r">단말 대수</th><th class="r">평균 접속 시간</th></tr></thead><tbody data-today>${todayRows()}</tbody></table></section>
           <section class="dm-sec"><h5>금일 에러 수집 현황</h5><table class="dm-t"><thead><tr><th>서비스 코드</th><th>에러 코드</th><th class="r">집계</th></tr></thead><tbody>${errors.map(e => `<tr><td>${e[0]}</td><td>${e[1]}</td><td class="r">${e[2]}</td></tr>`).join('')}</tbody></table></section></div>`;
     },
@@ -79,12 +79,12 @@ Demos.rtk = root => {
         <div class="dm-grid dm-11" style="margin:0 0 32px"><section class="dm-sec"><h5>기준국 정보</h5><dl class="dm-kv"><dt>장비 ID</dt><dd>${s.dev}</dd><dt>인터페이스</dt><dd><span>유선 ${net(s.eth)}</span><span>무선 ${net(s.mdm)}</span></dd><dt>전원</dt><dd>${net(s.power)}</dd><dt>보정정보</dt><dd><span>연결 ${net(s.conn)}</span><span>메시지 ${net(s.msg)}</span></dd><dt>데이터 사용량</dt><dd><span>유선 ${s.lan.toFixed(1)}GB</span><span>무선 ${s.wan.toFixed(1)}GB</span></dd></dl></section>
         <section class="dm-sec"><h5>담당자 정보</h5><dl class="dm-kv"><dt>이름</dt><dd>${s.who.name}<button class="dm-text" style="min-height:0" data-who>담당자 변경</button></dd><dt>소속 부서</dt><dd>${s.who.team}</dd><dt>전화번호</dt><dd>${s.who.tel}</dd><dt>이메일</dt><dd>${s.who.mail}</dd></dl></section></div>
         <section class="dm-sec" style="margin-bottom:32px"><h5>수신 위성 신호 세기 (dB-Hz)</h5>${s.conn ? `<div class="sig">${s.sig.map((v, i) => `<div class="${v < 38 ? 'low' : ''}">${v}<i style="--h:${(v - 24) * 3.2}%"></i>${'GRE'[Math.floor(i / 4)]}${pad2(i * 2 + 3)}</div>`).join('')}</div>` : '<p class="dm-none">보정정보 연결이 끊겨 위성 정보를 받을 수 없습니다.</p>'}</section>
-        <section><div class="dm-bar"><p><b style="font-size:16px">이벤트 발생 이력</b></p><select class="dm-in-s" data-ev aria-label="이력 구분">${options([['alert', '이벤트'], ['tt', 'Trouble Ticket']], ui.ev, '전체')}</select></div>
+        <section><div class="dm-bar"><p><b style="font-size:16px">이벤트 발생 이력</b></p><select class="dm-in-s" data-ev aria-label="이력 구분">${options([['alert', '이벤트'], ['tt', '티켓']], ui.ev, '전체')}</select></div>
         <div class="dm-scroll"><table class="dm-t"><thead><tr><th>발생 시각</th><th>내용</th><th class="dm-hide">등급</th><th>상태</th><th class="dm-hide dm-mid">조치 내용</th><th></th></tr></thead><tbody>${ev.map(e => e.t ? `<tr><td>${short(e.at)}</td><td class="cut">${esc(e.t.text)}</td><td class="dm-hide">${status(gradeCls[e.t.grade], e.t.grade)}</td><td>${status(STEP[e.t.step][1], STEP[e.t.step][0])}</td><td class="cut dm-hide dm-mid">${esc(e.t.act) || '없음'}</td><td><button class="dm-text" data-act="${e.t.id}">조치</button></td></tr>` : `<tr><td>${short(e.at)}</td><td>${e.text}</td><td class="dm-hide"></td><td></td><td class="dm-hide"></td><td></td></tr>`).join('') || '<tr><td colspan="6" class="dm-none">이력이 없습니다.</td></tr>'}</tbody></table></div></section>`;
     },
     tt() {
       const list = ttList(), rows = page(list, ft.page, ft.size), all = rows.length && rows.every(t => picked.has(t.id));
-      return `<div class="dm-head"><h4>TT 발행 관리</h4><button class="dm-btn on" data-new>TT 발행</button></div>
+      return `<div class="dm-head"><h4>티켓 관리</h4><button class="dm-btn on" data-new>티켓 발행</button></div>
         <form class="dm-filter" data-f="tt"><label class="dm-f wide">발생 기간<span class="dm-range"><input type="date" name="from" value="${ft.from}" aria-label="시작일">~<input type="date" name="to" value="${ft.to}" aria-label="종료일"></span></label>
           <label class="dm-f">등급<select name="grade">${options(GRADES.map(g => [g, g]), ft.grade, '전체')}</select></label><label class="dm-f">타입<input name="type" value="${esc(ft.type)}" placeholder="예: 유선NW" size="11"></label><label class="dm-f">조치 상태<select name="step">${options(Object.entries(STEP).map(([k, v]) => [k, v[0]]), ft.step, '전체')}</select></label><label class="dm-f">국사<select name="loc">${options(locs, ft.loc, '전체')}</select></label><button class="dm-btn on">조회</button></form>
         <div class="dm-bar"><p>총 <b>${list.length}</b>건</p><button class="dm-btn" data-bulk ${picked.size ? '' : 'disabled'}>일괄 조치${picked.size ? ` ${picked.size}건` : ''}</button>${sizes(ft.size)}</div>
@@ -116,7 +116,7 @@ Demos.rtk = root => {
     return { rows: [...rows.values()], bars: [...bars].reverse() };
   }
 
-  const A = app(root, { name: 'RTK 운영 관제', start: 'dash', views, menu: [['', 'dash', '대시보드'], ['기준국 관제', 'st', '기준국 관리'], ['Trouble Ticket 관리', 'tt', 'TT 발행 관리'], ['서비스 운영', 'stat', '접속 통계']] });
+  const A = app(root, { name: 'RTK 운영 관제', start: 'dash', views, menu: [['', 'dash', '대시보드'], ['기준국 관제', 'st', '기준국 관리'], ['장애 대응', 'tt', '티켓 관리'], ['서비스 운영', 'stat', '접속 통계']] });
 
   /* ── 작은 창 ── */
   const stepRadio = cur => `<fieldset class="dm-radio"><legend>조치 상태</legend>${[10, 20, 30].map(k => `<label><input type="radio" name="step" value="${k}"${k === cur ? ' checked' : ''}>${STEP[k][0]}</label>`).join('')}</fieldset>`;
@@ -130,7 +130,7 @@ Demos.rtk = root => {
     });
   }
   function newSheet() {
-    const s = A.sheet('TT 수동 발행', `<div class="dm-pair"><label class="dm-f">국사<select name="loc">${options(locs, '', '선택')}</select></label><label class="dm-f">타입<select name="type">${options(Object.entries(TYPES).map(([k, v]) => [k, v[0]]), '', '선택')}</select></label></div><label class="dm-f">등급<select name="grade">${options(GRADES.map(g => [g, g]), '', '선택')}</select></label><label class="dm-f">내용<textarea name="text" maxlength="200" placeholder="이벤트 내용을 입력하세요."></textarea></label>`, '발행', d => {
+    const s = A.sheet('티켓 수동 발행', `<div class="dm-pair"><label class="dm-f">국사<select name="loc">${options(locs, '', '선택')}</select></label><label class="dm-f">타입<select name="type">${options(Object.entries(TYPES).map(([k, v]) => [k, v[0]]), '', '선택')}</select></label></div><label class="dm-f">등급<select name="grade">${options(GRADES.map(g => [g, g]), '', '선택')}</select></label><label class="dm-f">내용<textarea name="text" maxlength="200" placeholder="이벤트 내용을 입력하세요."></textarea></label>`, '발행', d => {
       if (!d.get('loc') || !d.get('type') || !d.get('grade')) return '국사, 타입, 등급을 모두 선택해 주세요.';
       const t = issue(stations[+d.get('loc')], d.get('type'), Date.now(), 0, { grade: d.get('grade') }); t.text = d.get('text').trim() || t.text;
       Object.assign(ft, { ...F0, from: day(now - 30 * DAY), to: day(Date.now()), grade: '', type: '', step: '', loc: '' }); ui.sel = t.st; A.draw(); A.toast(`${t.st.name}에 티켓을 발행했습니다`);
