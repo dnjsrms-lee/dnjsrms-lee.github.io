@@ -1,6 +1,6 @@
 /* LBS 백오피스 체험 화면. 센터, 서비스, 번호, 좌표, 통계, 설정은 모두 지어낸 더미 데이터입니다. */
 Demos.onm = root => {
-  const { esc, day, time, stamp, num, options, status, sizes, page, pager, csv, app } = DemoKit;
+  const { esc, day, time, stamp, num, options, status, sizes, page, pager, csv, charts, app } = DemoKit, C = charts();
   const MIN = 6e4, HOUR = 36e5, DAY = 864e5, now = Date.now(), D0 = { page: 1, size: 10 };
   // 같은 입력에는 늘 같은 값을 돌려주는 난수. 통계와 대시보드가 같은 숫자를 보게 합니다
   const hash = (...n) => { let v = 2166136261; for (const x of n) { v ^= x + 40503; v = Math.imul(v, 16777619); v ^= v >>> 13; } v = Math.imul(v ^ (v >>> 16), 2246822507); return ((v ^ (v >>> 13)) >>> 0) / 4294967296; };
@@ -76,17 +76,6 @@ Demos.onm = root => {
   const sel = (label, name, list, cur) => `<label class="dm-f">${label}<select name="${name}">${options(list, cur, '전체')}</select></label>`;
   const svcOpt = SVC.map(s => [s.code, s.code]), codeOpt = [[OKC, '0000 성공'], ...FAIL.map(f => [f[0], `${f[0]} ${f[1]}`])], same = l => l.map(v => [v, v]);
   const rate = (ok, n) => n ? (ok / n * 100).toFixed(1) : '-', res = c => status(c === OKC ? 'ok' : 'bad off', codeName(c));
-  const compact = v => v >= 1e4 ? `${num(+(v / 1e4).toFixed(1))}만` : num(v);
-
-  /* 선 차트. 마우스, 터치, 키보드로 같은 값을 읽습니다 */
-  const plots = {};
-  function plot(id, title, labels, series) {
-    const raw = Math.max(1, ...series.flatMap(s => s.data)), p = 10 ** Math.floor(Math.log10(raw)), max = [1, 2, 4, 5, 10].map(n => n * p).find(n => n >= raw), n = Math.max(1, labels.length - 1);
-    const x = i => labels.length > 1 ? i / n * 100 : 50, y = v => 100 - v / max * 100, ticks = [0, max / 4, max / 2, max * .75, max].filter(Number.isInteger); plots[id] = { labels, series };
-    return `<section class="dm-sec"><h5>${title}</h5><div class="dm-legend dm-sub">${series.map(s => `<span><i class="kd" style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>
-      <div class="dm-plot" data-plot="${id}" tabindex="0" role="img" aria-label="${title} 선 차트. 화살표 키로 시간을 옮길 수 있습니다.">${ticks.map(t => `<span class="gl" style="top:${y(t)}%"><small>${compact(t)}</small></span>`).join('')}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${series.map(s => `<polyline points="${(s.data.length > 1 ? s.data : [s.data[0], s.data[0]]).map((v, i) => `${x(s.data.length > 1 ? i : 0).toFixed(2)},${y(v).toFixed(2)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="${labels.length > 1 ? 2 : 9}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg><div class="cross" hidden></div></div>
-      <div class="dm-x dm-px">${labels.length > 1 ? `<span>${labels[0]}</span><span>${labels[labels.length - 1]}</span>` : `<span style="margin:auto">${labels[0]}</span>`}</div></section>`;
-  }
 
   /* 가상 지도 */
   const ground = (() => { const r = seeded(5); let b = ''; for (let x = 0; x < 1000; x += 100) for (let y = 0; y < 440; y += 88) { const w = 30 + r() * 34; b += `<rect x="${x + 12}" y="${y + 12}" width="${w | 0}" height="${30 + r() * 34 | 0}" rx="4"/><rect x="${x + w + 20 | 0}" y="${y + 14}" width="${70 - w | 0}" height="${26 + r() * 36 | 0}" rx="4"/>`; } return `<rect x="-300" y="-300" width="1600" height="1040" fill="#f1f1f4"/><g fill="#e6e6ea">${b}</g><path d="M-300 330C100 280 300 390 620 330S1000 300 1300 340V376C1000 336 900 330 620 368S100 320-300 368Z" fill="#d9e8f5"/><path d="M-300 92H1300M-300 180H1300M-300 268H1300${Array.from({ length: 11 }, (_, i) => `M${i * 100 + 2} -300V740`).join('')}" stroke="#fff" stroke-width="6"/><path d="M402 -300V740M-300 180H1300" stroke="#fff" stroke-width="13"/>`; })();
@@ -127,7 +116,7 @@ Demos.onm = root => {
   function dashLive() {
     const d = dash(); if (!d.n) return '<p class="dm-none">조건에 맞는 통계가 없습니다.</p>';
     return `<div class="dm-grid dm-kpi dm-kpis">${[['전체 요청', num(d.n), '건'], ['성공률', rate(d.ok, d.n), '%'], ['실패', num(d.n - d.ok), '건'], ['평균 응답', (d.sec / d.n).toFixed(2), '초']].map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong> <small>${c}</small></div>`).join('')}</div>
-      <div class="dm-grid dm-11 dm-charts">${plot('svc', '위치 조회 트래픽 TOP 5', d.labels, d.svc)}${plot('fail', '실패 응답 코드 TOP 5', d.labels, d.fail)}</div>
+      <div class="dm-grid dm-11 dm-charts">${C.plot('svc', '위치 조회 트래픽 TOP 5', d.labels, d.svc)}${C.plot('fail', '실패 응답 코드 TOP 5', d.labels, d.fail)}</div>
       <div class="dm-bar"><p>총 <b>${num(d.rows.length)}</b>건${d.part ? ' <span class="dm-sub">집계 중인 시간은 표에만 표시합니다.</span>' : ''}</p>${sizes(fd.size)}</div>
       <div class="dm-scroll"><table class="dm-t"><thead><tr><th>통계 일시</th><th>서비스 코드</th><th class="dm-hide">측위 방식</th><th class="r">전체</th><th class="r dm-hide">성공</th><th class="r">성공률(%)</th><th class="r dm-hide">평균 응답(초)</th></tr></thead><tbody>${page(d.rows, fd.page, fd.size).map(r => `<tr><td><span class="dm-hide">${fd.date} </span>${String(r.h).padStart(2, '0')}시</td><td>${r.s.code}</td><td class="dm-hide">${QOS[r.q]}</td><td class="r">${num(r.n)}</td><td class="r dm-hide">${num(r.ok)}</td><td class="r">${rate(r.ok, r.n)}</td><td class="r dm-hide">${r.n ? (r.sec / r.n).toFixed(2) : '-'}</td></tr>`).join('')}</tbody></table></div>${pager(d.rows.length, fd.page, fd.size)}`;
   }
@@ -172,20 +161,8 @@ Demos.onm = root => {
   const $ = s => A.main.querySelector(s), draw = () => A.keep(A.draw), F = { dash: fd, his: fh, stat: ft }, cur = () => F[Object.keys(F).find(k => A.is(k))];
   const bar = () => { $('[data-save]').innerHTML = saveBar(); };
 
-  /* ── 차트 읽기 ── */
-  const tip = Object.assign(document.createElement('div'), { className: 'dm-tip' }); let read = null;
-  const hide = () => { tip.remove(); read = null; A.main.querySelectorAll('.cross').forEach(c => { c.hidden = true; }); };
-  function point(id, i) {
-    const p = $(`[data-plot="${id}"]`), d = plots[id]; if (!p) return hide(); hide();
-    const k = d.labels.length - 1, at = Math.max(0, Math.min(k, i)), x = k ? at / k : .5, c = p.querySelector('.cross'); read = [id, at]; c.hidden = false; c.style.left = `${x * 100}%`;
-    tip.innerHTML = `<small>${d.labels[at]}</small>${[...d.series].sort((a, b) => b.data[at] - a.data[at]).map(s => `<span><i class="kd" style="background:${s.color}"></i><b>${num(s.data[at])}</b> ${s.name}</span>`).join('')}`;
-    p.append(tip); tip.style.left = `${Math.max(0, Math.min(x * p.clientWidth + (x > .5 ? -tip.offsetWidth - 10 : 10), p.clientWidth - tip.offsetWidth))}px`; tip.style.top = '6px';
-  }
-  const hover = e => { const p = e.target.closest?.('[data-plot]'); if (p) { const r = p.getBoundingClientRect(); point(p.dataset.plot, Math.round((e.clientX - r.left) / r.width * (plots[p.dataset.plot].labels.length - 1))); } else if (read) hide(); };
-  A.on('pointermove', hover); A.on('pointerdown', hover); A.on('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
-  A.on('focusin', e => { if (e.target.matches('[data-plot]') && !read) point(e.target.dataset.plot, 0); }); A.on('focusout', e => { if (read && e.target.isConnected && e.target.dataset.plot === read[0]) hide(); });
-  A.on('keydown', e => { if (e.target.matches('[data-plot]') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); point(e.target.dataset.plot, (read?.[1] ?? 0) + (e.key === 'ArrowLeft' ? -1 : 1)); } });
-  function live() { fd.upd = Date.now(); const r = read; A.keep(() => { $('[data-live]').innerHTML = dashLive(); }); $('[data-upd]').textContent = clock(fd.upd); if (r && plots[r[0]]) point(...r); }
+  C.bind(A);
+  function live() { fd.upd = Date.now(); C.keep(() => A.keep(() => { $('[data-live]').innerHTML = dashLive(); })); $('[data-upd]').textContent = clock(fd.upd); }
 
   /* ── 동작 ── */
   const open = l => { Object.assign(ui, { log: l, tab: 'pos', mark: 0 }); A.go('his/detail'); };
