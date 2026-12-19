@@ -7,6 +7,8 @@
 `index.html`에서 `내용 수정 구역`을 검색하세요. 프로젝트, 경력, 연락처가 모두 모여 있습니다.
 `TODO`를 검색하면 직접 확인하거나 보완할 곳이 나옵니다. 색은 파일 맨 위 `디자인 토큰`에서 바꿉니다.
 
+프로젝트 체험 화면은 `demo` 폴더에 있습니다. `kit.js`는 공통 부품, `rtk.js`는 RTK 관제 화면입니다.
+
 ## 처음 배포하기
 
 ### 1. 저장소 만들기
@@ -34,7 +36,7 @@ git push -u origin main
 **방법 B: 브라우저**
 
 1. 새 저장소 화면에서 uploading an existing file을 누릅니다.
-2. `index.html`을 끌어다 놓고 Commit changes를 누릅니다.
+2. `index.html`과 `demo` 폴더를 함께 끌어다 놓고 Commit changes를 누릅니다.
 
 ### 3. Pages 켜기
 
