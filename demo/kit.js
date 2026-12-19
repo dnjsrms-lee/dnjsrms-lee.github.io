@@ -1,4 +1,4 @@
-/* 체험 화면 공통 부품. 각 화면 파일(rtk.js, qos.js)이 이 함수들을 씁니다. */
+/* 체험 화면 공통 부품. 각 화면 파일(rtk.js, qos.js, coupon.js)이 이 함수들을 씁니다. */
 window.Demos = {};
 window.DemoKit = (() => {
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');

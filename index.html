@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>이원근 | 웹 개발자 포트폴리오</title>
-<meta name="description" content="위치 관제 시스템과 쿠폰 백오피스를 만들어 온 웹 개발자 이원근의 포트폴리오입니다.">
+<title>이원근 | 백엔드 엔지니어 포트폴리오</title>
+<meta name="description" content="실시간 위치 플랫폼을 개발하고, 레거시 시스템을 새 구조로 바꿔 온 백엔드 엔지니어 이원근의 포트폴리오입니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="이원근 | 웹 개발자 포트폴리오">
+<meta property="og:title" content="이원근 | 백엔드 엔지니어 포트폴리오">
 <meta property="og:description" content="흩어진 신호를 정확한 한 점으로.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230071e3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -238,7 +238,7 @@ footer a{padding:12px 0}footer a:hover{color:var(--text)}
   <section class="hero">
     <div class="hero-txt" id="heroTxt">
       <h1>흩어진 신호를<br>정확한 한 점으로.</h1>
-      <p>위치 관제 시스템과 쿠폰 백오피스를 만들어 온 웹 개발자 이원근입니다.</p>
+      <p>실시간 위치 플랫폼을 개발하고, 레거시 시스템을 새 구조로 바꿔 온 백엔드 엔지니어 이원근입니다.</p>
     </div>
     <svg class="rings" id="rings" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
   </section>
@@ -255,7 +255,7 @@ footer a{padding:12px 0}footer a:hover{color:var(--text)}
     <div class="wrap">
       <div class="nums">
         <article class="num" data-reveal><strong>5<small>초</small></strong><h3>25초 걸리던 이력 조회</h3><p>두 센터의 측위 이력을 병합하는 API 응답 시간을 80% 줄였습니다.</p></article>
-        <article class="num" data-reveal style="--d:.08s"><strong>10<small>% 이하</small></strong><h3>70%를 넘던 CPU 사용률</h3><p>통계 스케줄러의 GC를 튜닝해 안정적으로 낮췄습니다.</p></article>
+        <article class="num" data-reveal style="--d:.08s"><strong>10<small>% 이하</small></strong><h3>70%를 넘던 CPU 사용률</h3><p>통계 스케줄러에서 불필요한 객체 생성을 찾아 제거했습니다.</p></article>
         <article class="num" data-reveal style="--d:.16s"><strong>1,440<small>여 건</small></strong><h3>이관을 지킨 회귀 테스트</h3><p>기존 동작을 먼저 테스트로 고정하고 코드를 바꿨습니다.</p></article>
       </div>
       <div class="able" data-reveal>
@@ -302,6 +302,7 @@ footer a{padding:12px 0}footer a:hover{color:var(--text)}
 <script src="demo/kit.js"></script>
 <script src="demo/rtk.js"></script>
 <script src="demo/qos.js"></script>
+<script src="demo/coupon.js"></script>
 <script>
 /* ╔══════════════════════════════════════════════════════════════════╗
    ║  ✏️  내용 수정 구역: 글을 바꾸려면 이 구역만 고치면 됩니다.          ║
@@ -339,7 +340,7 @@ const PROJECTS = [
   {
     repo: 'onelbs-police-web', mock: 'police',
     name: '수사기관 위치추적 백오피스',
-    period: '2024.10 – 2025.08', org: 'KT / 아크로퓨처', role: '백엔드 개발, 프론트 보조', team: '3명 (백엔드 2, 프론트 1)',
+    period: '2024.10 – 2025.08', org: 'KT / 아크로퓨처', role: '백엔드 개발, 프론트엔드 참여', team: '3명 (백엔드 2, 프론트 1)',
     summary: '수사기관의 요청을 등록부터 예약, 조회, 메시지 발송까지 하나의 흐름으로 관리합니다.',
     // TODO: 임시 개요입니다. 직접 다듬어 주세요.
     overview: '수사기관의 요청 접수부터 처리 이력과 통계까지 관리하는 백오피스입니다. 예약 프로세스 전체와 이력 관리를 구현하고, MSSQL에서 Altibase로의 데이터 이관과 JSP에서 React로의 화면 전환에 참여했습니다.',
@@ -358,7 +359,7 @@ const PROJECTS = [
   {
     repo: 'onelbs-qos-web', mock: 'qos', demo: 'qos', hint: '측위 방식을 켜고 끄며 오차를 비교하고, 결과를 눌러 상세 로그를 열어 보세요.',
     name: '품질측정 모니터링 웹',
-    period: '2025.03 – 2025.08', org: 'KT / 아크로퓨처', role: '백엔드 개발', team: '2명 (백엔드 1, 프론트 1)',
+    period: '2025.03 – 2025.08', org: 'KT / 아크로퓨처', role: '백엔드 개발, 프론트엔드 참여', team: '2명 (백엔드 1, 프론트 1)',
     summary: '단말이 측정한 위치가 실제와 얼마나 가까운지 실시간으로 보여 주는 모니터링 시스템입니다.',
     // TODO: 임시 개요입니다. 직접 다듬어 주세요.
     overview: '측정 단말과 지점을 등록하고, 수집한 측위 결과를 실시간으로 확인하며 품질을 정량적으로 평가하는 시스템입니다. 실시간 스트리밍과 통계 API, 정확도 계산 로직, Docker 기반 배포 환경을 담당했습니다.',
@@ -377,7 +378,7 @@ const PROJECTS = [
   {
     repo: 'rtk-onm', mock: 'rtk', demo: 'rtk', hint: '지도에서 빨간 기준국을 확인하고 티켓을 조치 완료로 바꿔 보세요.',
     name: 'RTK 운영 관제 시스템',
-    period: '2025.08 – 2025.12', org: 'KT / 아크로퓨처', role: '백엔드 개발', team: '1명',
+    period: '2025.08 – 2026.06', org: 'KT / 아크로퓨처', role: '백엔드·프론트엔드 단독 개발', team: '1명',
     summary: '정밀 측위를 떠받치는 기준국의 상태를 지켜보고, 장애를 티켓으로 끝까지 추적합니다.',
     // TODO: 임시 개요입니다. 직접 다듬어 주세요.
     overview: '고정밀 측위(RTK) 기준국의 신호와 연결 상태를 관제하는 시스템입니다. 실시간 상태 수집부터 장애 티켓, 통계, SSO 인증까지 리뉴얼 전반의 개발을 혼자 맡았습니다.',
@@ -394,9 +395,9 @@ const PROJECTS = [
     ],
   },
   {
-    repo: 'ducoupon-admin', mock: 'coupon',
+    repo: 'ducoupon-admin', mock: 'coupon', demo: 'coupon', hint: '예시로 채운 뒤 발송을 등록하고, 목록에서 승인해 발송까지 진행해 보세요.',
     name: '쿠폰 시스템 백오피스 리뉴얼',
-    period: '2026.08 – 2026.10', org: '데이터 유니버스', role: '백엔드 개발', team: '1명',
+    period: '2026.08 – 2026.11', org: '데이터 유니버스', role: '백엔드·프론트엔드 단독 개발', team: '1명',
     summary: '운영 중인 레거시 쿠폰 백오피스를 멈추지 않고 새 구조로 옮긴 프로젝트입니다.',
     // TODO: 임시 개요입니다. 직접 다듬어 주세요.
     overview: '레거시 백오피스를 분석해 이관 순서를 설계하고, 기존 구조와 새 구조를 병행 운영하며 도메인 단위로 교체했습니다. 같은 요청을 양쪽에 재생해 결과를 비교하는 방식으로 동작이 같음을 확인했습니다.',
@@ -418,12 +419,22 @@ const CAREER = [
   { company: '아크로퓨처', info: '솔루션사업팀 사원', period: '2023.09 – 2026.07 (2년 11개월)', items: [
     { period: '2023.12 – 2024.01', title: 'NMEA 로그 분석과 통계 생성', desc: '위성 단말의 GGA 로그를 파싱해 신호 품질 통계를 만들고, 이동 경로와 품질을 KML/KMZ로 변환해 Google Earth에 시각화했습니다.' },
     { period: '2024.01 – 2024.10', title: 'LBS 백오피스 시스템 개발 및 운영', desc: '측위 이력 조회를 25초에서 5초로 줄이고, 실시간 수집과 배포 환경을 구축했습니다.', project: 'onelbs-onm-web' },
+    { period: '2024.01 – 2024.12', title: 'LBS 위치 플랫폼 MSA 전환', desc: 'VM 기반 위치 플랫폼을 컨테이너 기반 MSA로 전환하는 데 참여해 코어와 어댑터 모듈을 개발했습니다.', duties: [
+      ['구조 분리', 'Kafka, REST, Socket 통신을 어댑터로 나누고 내부 연동은 Artemis로 분리했습니다.'],
+      ['비동기 처리', 'CompletableFuture와 콜백으로 메시지 요청과 응답을 짝지었습니다.'],
+      ['동시성', 'Redisson 분산 락으로 여러 인스턴스의 중복 처리를 막았습니다.'],
+      ['장애 개선', '약 2초의 메시지 지연과 Redis 재연결 실패의 원인을 찾아 해결했습니다.'],
+    ] },
     { period: '2024.10 – 2025.08', title: '수사기관 위치추적 백오피스 개발 및 운영', desc: '예약 프로세스를 구현하고 Altibase 이관, React 전환에 참여했습니다.', project: 'onelbs-police-web' },
     { period: '2025.03 – 2025.08', title: '품질측정 모니터링 웹 리뉴얼 및 운영', desc: '실시간 스트리밍과 백분위수 기반 정확도 통계를 개발했습니다.', project: 'onelbs-qos-web' },
-    { period: '2025.08 – 2025.12', title: 'RTK 운영 관제 시스템 리뉴얼 및 운영', desc: '기준국 실시간 관제, TroubleTicket 관리, SSO 인증을 구축했습니다.', project: 'rtk-onm' },
+    { period: '2025.08 – 2026.06', title: 'RTK 보정 데이터 중계 플랫폼', desc: '보정 데이터를 여러 단말에 실시간으로 중계하는 플랫폼을 혼자 설계하고 개발했습니다.', duties: [
+      ['실시간 중계', '스레드 풀과 동기화 로직을 다시 설계해 동시 접속이 늘어도 안정적으로 전송합니다.'],
+      ['부하 감소', '호출이 잦은 API에 내부 큐와 배치 저장을 적용했습니다.'],
+    ] },
+    { period: '2025.08 – 2026.06', title: 'RTK 운영 관제 시스템 리뉴얼 및 운영', desc: '기준국 실시간 관제, TroubleTicket 관리, SSO 인증을 구축했습니다.', project: 'rtk-onm' },
   ]},
   { company: '데이터 유니버스', info: '신사업개발팀 사원', period: '2026.08 – 재직 중', items: [
-    { period: '2026.08 – 2026.10', title: '쿠폰 시스템 백오피스 리뉴얼', desc: '이관 전략을 세우고 A/B 검증과 회귀 테스트로 동작을 지키며 새 구조로 교체했습니다.', project: 'ducoupon-admin' },
+    { period: '2026.08 – 2026.11', title: '쿠폰 시스템 백오피스 리뉴얼', desc: '이관 전략을 세우고 A/B 검증과 회귀 테스트로 동작을 지키며 새 구조로 교체했습니다.', project: 'ducoupon-admin' },
     // duties: [업무명, 설명] 목록. 경력 항목 아래에 그대로 펼쳐집니다.
     { period: '2026.11 – 현재', title: '쿠폰 시스템 운영 및 유지보수', desc: '리뉴얼한 쿠폰 시스템을 운영하며 새 기능 개발과 보안, 외부 연동 개선을 맡고 있습니다.', duties: [
       ['인지세 관리와 통계 개발', '설계부터 관리자, API, 메시지, 배치 4개 모듈 구현까지 맡았습니다. 발행 당시 정보를 원장에 보존하고, 다시 집계해도 결과가 같도록 설계했습니다.'],
@@ -435,9 +446,10 @@ const CAREER = [
 ];
 
 const STACK = {
-  '백엔드': ['Java','Spring Boot','Spring Security','MyBatis','JWT','WebSocket'],
-  '데이터': ['Altibase','PostgreSQL','MySQL','MongoDB','Redis'],
-  '인프라': ['Docker','Kubernetes','AKS','Jenkins','GitHub Actions','Nginx','Azure Entra ID','Vault (KMS)','Gradle'],
+  '백엔드': ['Java','Spring Boot','Spring Security','MyBatis','JWT'],
+  '메시징': ['Kafka','Apache Artemis','WebSocket'],
+  '데이터': ['Altibase','PostgreSQL','MySQL','Oracle','MSSQL','MongoDB','Redis'],
+  '인프라': ['Docker','Kubernetes','AKS','Azure VM','Jenkins','GitHub Actions','Nginx','Tomcat','Linux','Azure Entra ID','Vault (KMS)','Gradle'],
   '프론트엔드': ['React','TypeScript','JavaScript','JSP'],
 };
 /* ═══════════════ 내용 수정 구역 끝 ═══════════════ */
